@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-white font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(92, 225, 230, 0.08), transparent 35%),
+      radial-gradient(circle at 85% 20%, rgba(185, 142, 255, 0.08), transparent 35%);
+  }
+
+  ::selection {
+    background-color: rgba(92, 225, 230, 0.25);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0e14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262c3e;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5ce1e6;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #5ce1e6 0%, #b98eff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .section-label {
+    @apply font-mono text-sm tracking-widest uppercase text-ice/80;
+  }
+
+  .glow-ice {
+    box-shadow: 0 0 35px -8px rgba(92, 225, 230, 0.55);
+  }
+  .glow-lilac {
+    box-shadow: 0 0 35px -8px rgba(185, 142, 255, 0.55);
+  }
+  .glow-honey {
+    box-shadow: 0 0 35px -8px rgba(255, 199, 92, 0.55);
+  }
+  .glow-mint {
+    box-shadow: 0 0 35px -8px rgba(126, 232, 160, 0.55);
+  }
+}
+
+/* Blinking text cursor for typing effect */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+.cursor-blink {
+  animation: blink 0.9s step-end infinite;
+}
+
+/* Fade + rise animation for reveal-on-scroll / hover content */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Subtle floating animation for hero accents */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Spin animation override (used for contact button loader) */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin 0.8s linear infinite;
+}
